@@ -43,6 +43,10 @@ public class App
         });
     }
 
+// JS: Dean, you have a lot of good code here to read the files and make a Maze,
+// but it does not belong in your App class. The App should have nothing but a small
+// main(), and the draw() function.  All these other routines belong in a factory
+// object, which you could call MazeBuilder or MazeReader or something like that.  
     private static Maze stageMaze(File nodesFile, File arcsFile) {
         Node[] nodes;
         Arc[] arcs;
@@ -57,6 +61,7 @@ public class App
         return new Maze(nodes, arcs);
     }
 
+// JS: no Solve routine is needed here, it would be part of your MazeEscape.  
     private static Maze solveMaze(Maze maze)
     {
         System.out.println("I will now solve the maze");
@@ -70,6 +75,8 @@ public class App
         Node[] nodes;
         int  countrow = 0;
 
+// JS: this line-counting code should be in its own method, which could then
+// be used for both nodes and arcs
         try (BufferedReader reader = new BufferedReader(new FileReader(nodesFile))) {
             while (reader.readLine() != null) {
                 countrow++;
@@ -85,9 +92,17 @@ public class App
             int i = 0;
             while ((row = reader.readLine()) != null) {
                 String[] fields = row.split(",");
+
+// JS: I would do the parsing here, to make these ints before you pass them to the Node.
+// I don't think storing them here as Strings buys you much. 
                 String nodeId = fields[0];
                 String xCoord = fields[1];
                 String yCoord = fields[2];
+
+// JS: Something called "boolVal" but of type String is a clear red flag!
+// Using two booleans for isStart and isEnd also is clumsy, and gets into 
+// consistency issues (what if both were set true?). What you want here is an enum.
+// Please see: https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html
                 String boolVal = new String("");
                 boolean isStart = false;
                 boolean isEnd = false;
@@ -108,6 +123,8 @@ public class App
             nodes[i] = node;
             i++;
             }
+// Js: catch the specific exception you are worried about.
+// In this case it would be a ParseException
         } catch (Exception e) {
             throw e;
         }
