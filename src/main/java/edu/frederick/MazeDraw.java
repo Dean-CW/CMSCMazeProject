@@ -64,10 +64,10 @@ public class MazeDraw extends JPanel {
             int x1 = -1;
             int y1 = -1;
             for (Node node : nodes) {
-                if (node.getNodeId() == nodeID1) {
+                if (node.getNodeID() == nodeID1) {
                     x0 = node.getxCoord();
                     y0 = node.getyCoord();
-                } else if (node.getNodeId() == nodeID2) {
+                } else if (node.getNodeID() == nodeID2) {
                     x1 = node.getxCoord();
                     y1 = node.getyCoord();
                 } else {
@@ -98,6 +98,10 @@ public class MazeDraw extends JPanel {
                 color = Color.GREEN;
             } else if (node.isEnd()) {
                 color = Color.BLUE;
+            } else if (node.getState() == Node.NodeState.VISITED) {
+                color = Color.RED;
+            } else {
+                color = Color.BLACK;
             }
             drawCircleNode( g2d, node.getxCoord(), node.getyCoord(), color);
         }

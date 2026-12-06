@@ -14,13 +14,14 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.net.URL;
 
 public class App 
-{
+{  
     public static void main( String[] args )
     {
         // read and store the maze
-        Maze maze = stageMaze(new File("./resources/sample_maze4.nodes.txt"), new File("./resources/sample_maze4.arcs.txt"));
+        Maze maze = stageMaze(new File("resources/sample_maze4.nodes.txt"), new File("resources/sample_maze4.arcs.txt"));
         // TODO:  solve the maze
         // draw to screen window
         drawMaze( "Sample Maze", maze );
@@ -60,6 +61,11 @@ public class App
     private static Maze solveMaze(Maze maze)
     {
         System.out.println("I will now solve the maze");
+        MazeEscape escape = new MazeEscape(maze);
+        // Assuming you have a method to get the start node
+        Node startNode = maze.getStartNode();
+        Node[] initialPath = {startNode};
+        escape.escape(initialPath);
         return maze;
     }
 
