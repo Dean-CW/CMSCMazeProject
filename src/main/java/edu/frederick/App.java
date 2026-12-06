@@ -22,7 +22,7 @@ public class App
     {
         // read and store the maze
         Maze maze = stageMaze(new File("resources/sample_maze4.nodes.txt"), new File("resources/sample_maze4.arcs.txt"));
-        // TODO:  solve the maze
+        solveMaze(maze);
         // draw to screen window
         drawMaze( "Sample Maze", maze );
     }
