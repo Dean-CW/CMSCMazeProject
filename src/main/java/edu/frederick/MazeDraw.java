@@ -93,14 +93,14 @@ public class MazeDraw extends JPanel {
 
             // You can draw as either circles or squares,
             // or if you prefer, a shape of your own devising.
-            Color color = Color.BLACK;
+            Color color = Color.GRAY;
             if (node.isStart()) {
                 color = Color.GREEN;
             } else if (node.isEnd()) {
                 color = Color.BLUE;
             } else if (node.getState() == Node.NodeState.VISITED) {
                 color = Color.RED;
-            } else {
+            } else if (node.getState() == Node.NodeState.DEADEND){
                 color = Color.BLACK;
             }
             drawCircleNode( g2d, node.getxCoord(), node.getyCoord(), color);
