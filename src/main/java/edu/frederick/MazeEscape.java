@@ -19,6 +19,10 @@ public class MazeEscape {
         for (int i = 0; i < current.adjacentNodes.length; i++) {
             int adjacentNodeId = current.adjacentNodes[i];
             Node adjacentNode = maze.getNodeByNodeId(adjacentNodeId);
+            if (current.adjacentNodes.length == 1 && adjacentNode.getState() == Node.NodeState.VISITED) {
+                //maze.manageNodeState(adjacentNodeId, Node.NodeState.DEADEND);
+                maze.manageNodeState(current.getNodeID(), Node.NodeState.DEADEND);
+            }
             if (adjacentNode.getState() == Node.NodeState.UNVISITED) {
                 maze.manageNodeState(adjacentNodeId, Node.NodeState.VISITED);
                 Node[] newPath = new Node[path.length + 1];
