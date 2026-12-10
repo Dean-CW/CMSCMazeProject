@@ -14,7 +14,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
-import java.net.URL;
+//import java.net.URL;
 
 public class App 
 {  
@@ -44,7 +44,7 @@ public class App
         });
     }
 
-    private static Maze stageMaze(File nodesFile, File arcsFile) {
+    static Maze stageMaze(File nodesFile, File arcsFile) {
         Node[] nodes;
         Arc[] arcs;
         try {
@@ -62,14 +62,13 @@ public class App
     {
         System.out.println("I will now solve the maze");
         MazeEscape escape = new MazeEscape(maze);
-        // Assuming you have a method to get the start node
         Node startNode = maze.getStartNode();
         Node[] initialPath = {startNode};
         escape.escape(initialPath);
         return maze;
     }
 
-    private static Node[] readNodes(File nodesFile) throws FileNotFoundException, Exception {
+    static Node[] readNodes(File nodesFile) throws FileNotFoundException, Exception {
         if (!nodesFile.canRead()) {
             throw new FileNotFoundException("Cannot read nodes file: " + nodesFile.getAbsolutePath());
         }
@@ -121,7 +120,7 @@ public class App
     }
 
 
-    private static Arc[] readArcs(File arcsFile) {
+    static Arc[] readArcs(File arcsFile) {
         if (!arcsFile.canRead()) {
             return null;
         }
